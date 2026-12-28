@@ -430,8 +430,17 @@ dialog p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
 @media (max-width: 720px), (pointer: coarse) { .pcb-traces path { animation: none; } }
 
 /* Projetos */
-@media (min-width: 960px) { .projects-grid--three { grid-template-columns: repeat(3, 1fr); } }
-.projects-grid > article { display: grid; min-width: 0; }
+.projects-list { display: grid; gap: 28px; }
+.projects-list > article { min-width: 0; }
+@media (min-width: 860px) {
+  .projects-list a.project-card { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; }
+  .projects-list .project-card img { height: 100%; border-bottom: 0; }
+  .projects-list .project-card .project-body { padding: 32px; gap: 12px; }
+  .projects-list .project-card h3 { font-size: 1.7rem; }
+  .projects-list .project-open { margin-top: 8px; }
+  .projects-list > article:nth-child(even) a.project-card { grid-template-columns: 1fr 1.6fr; }
+  .projects-list > article:nth-child(even) img { order: 2; }
+}
 a.project-card {
   display: flex; flex-direction: column; padding: 0; overflow: hidden; color: inherit; text-decoration: none;
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -445,7 +454,6 @@ a.project-card:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .project-card .project-meta { margin: 0; }
 .project-card strong { color: var(--text); font-weight: 600; }
 .project-open { margin-top: auto; padding-top: 6px; font-size: 0.86rem; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-.section-more { margin-top: 28px; text-align: center; }
 
 /* Como funciona */
 .steps { list-style: none; display: grid; gap: 16px; grid-template-columns: 1fr; }

@@ -1,5 +1,5 @@
-/* Lista única de projetos: edite aqui e a página inicial e a de Projetos acompanham.
-   Os três primeiros aparecem na página inicial. */
+/* Lista única de projetos: edite aqui e a página Projetos acompanha.
+*/
 (() => {
   const PROJETOS = [
     { nome: "Morais & Massa", categoria: "Delivery", img: "morais.jpg", url: "https://diaszjohn.github.io/Morais-Massa/",
@@ -30,16 +30,14 @@
     </article>`;
   const all = document.getElementById("projectsGrid");
   if (all) all.innerHTML = PROJETOS.map(card).join("");
-  const top = document.getElementById("featuredGrid");
-  if (top) top.innerHTML = PROJETOS.slice(0, 3).map(card).join("");
 
   // inclinação 3D com o mouse
   if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.querySelectorAll(".tilt-card").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
-        el.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + "deg");
-        el.style.setProperty("--rx", ((0.5 - (e.clientY - r.top) / r.height) * 7).toFixed(2) + "deg");
+        el.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 4).toFixed(2) + "deg");
+        el.style.setProperty("--rx", ((0.5 - (e.clientY - r.top) / r.height) * 3).toFixed(2) + "deg");
       });
       el.addEventListener("pointerleave", () => { el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); });
     });

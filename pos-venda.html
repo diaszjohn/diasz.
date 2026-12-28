@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pós-venda &amp; Suporte — diasz.</title>
+  <meta name="description" content="Suporte técnico, manutenção e evolução para projetos entregues pela diasz." />
+  <link rel="icon" type="image/png" href="img/d-light.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("diasz-theme");
+      const theme = saved === "dark" || saved === "light" ? saved : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=15" />
+</head>
+<body>
+  <div class="pcb-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="pcbBeam" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--pcb-beam)" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="var(--pcb-beam)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g class="pcb-traces">
+        <path d="M-40 160 H260 L340 240 H540" />
+        <path d="M-40 740 H210 L290 660" />
+        <path d="M1480 180 H1180 L1100 260 H900" />
+        <path d="M1480 760 H1220 L1140 680" />
+      </g>
+      <g class="pcb-nodes">
+        <circle cx="260" cy="160" r="4" />
+        <circle cx="1180" cy="180" r="4" />
+      </g>
+      <circle class="pcb-cursor-glow" cx="720" cy="450" r="240" fill="url(#pcbBeam)" />
+    </svg>
+  </div>
+
+  <div class="page-transition-sticky" id="pageTransition" aria-hidden="true">
+    <span>diasz<span class="accent-dot">.</span></span>
+  </div>
+
+  <a href="orcamento.html" class="bookmark-cta" data-transition aria-label="Iniciar orçamento">
+    <span class="bookmark-dot" aria-hidden="true"></span>
+    <span>Orçamento</span>
+  </a>
+
+  <button type="button" class="theme-fab" id="themeToggle" aria-label="Alternar tema claro e escuro">
+    <span class="theme-dot" aria-hidden="true"></span>
+    <span id="themeLabel">Escuro</span>
+  </button>
+
+  <main class="section page-main">
+    <div class="container">
+      <div class="page-top-actions">
+        <a href="inicio.html" class="btn btn-ghost btn-sm" data-transition>← Início</a>
+        <a href="projetos.html" class="btn btn-ghost btn-sm" data-transition>Projetos</a>
+      </div>
+
+      <div class="section-head reveal">
+        <span class="eyebrow mono">Suporte // Pós-venda</span>
+        <h1>Acompanhamento após a publicação.</h1>
+        <p>Já é cliente? Use os canais abaixo para ajustes, dúvidas técnicas ou evolução do seu site.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-body">
+            <span class="project-meta mono"><span>01</span><span>AJUSTES</span></span>
+            <h3>Correções &amp; Conteúdo</h3>
+            <p>Troca de textos, imagens, preços, links de WhatsApp ou pequenos ajustes de layout após a entrega.</p>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-body">
+            <span class="project-meta mono"><span>02</span><span>PERFORMANCE</span></span>
+            <h3>Revisão &amp; Manutenção</h3>
+            <p>Verificação de velocidade no mobile, cache, SEO básico e estabilidade da hospedagem.</p>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-body">
+            <span class="project-meta mono"><span>03</span><span>EVOLUÇÃO</span></span>
+            <h3>Novas seções &amp; Funções</h3>
+            <p>Adição de páginas, catálogos, formulários ou integrações conforme o seu negócio cresce.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="support-cta reveal">
+        <div>
+          <strong>Precisa de suporte agora?</strong>
+          <p>Fale direto pelo WhatsApp informando o nome do seu projeto.</p>
+        </div>
+        <a href="https://wa.me/5586995884824?text=Ol%C3%A1%2C%20diasz.!%20Preciso%20de%20suporte%20p%C3%B3s-venda." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Chamar suporte →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="img/d-dark.png" alt="d." class="footer-mark brand-logo--for-light" />
+        <img src="img/d-light.png" alt="d." class="footer-mark brand-logo--for-dark" />
+        <span class="mono">diasz.studio // digital products</span>
+      </div>
+      <span>© <span id="year">2026</span> diasz.</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js?v=15"></script>
+</body>
+</html>

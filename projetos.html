@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projetos — diasz.</title>
+  <meta name="description" content="Projetos selecionados da diasz. — bases e entregas digitais." />
+  <link rel="icon" type="image/png" href="img/d-light.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("diasz-theme");
+      const theme = saved === "dark" || saved === "light" ? saved : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=15" />
+</head>
+<body>
+  <div class="pcb-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="pcbBeam" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--pcb-beam)" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="var(--pcb-beam)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g class="pcb-traces">
+        <path d="M-40 160 H260 L340 240 H540" />
+        <path d="M-40 310 H170 L230 370 V590 L300 660 H500" />
+        <path d="M-40 740 H210 L290 660" />
+        <path d="M1480 180 H1180 L1100 260 H900" />
+        <path d="M1480 360 H1270 L1210 420 V620 L1130 700 H940" />
+        <path d="M1480 760 H1220 L1140 680" />
+      </g>
+      <g class="pcb-nodes">
+        <circle cx="260" cy="160" r="4" />
+        <circle cx="540" cy="240" r="4" />
+        <circle cx="1180" cy="180" r="4" />
+        <circle cx="900" cy="260" r="4" />
+      </g>
+      <circle class="pcb-cursor-glow" cx="720" cy="450" r="240" fill="url(#pcbBeam)" />
+    </svg>
+  </div>
+
+  <div class="page-transition-sticky" id="pageTransition" aria-hidden="true">
+    <span>diasz<span class="accent-dot">.</span></span>
+  </div>
+
+  <a href="orcamento.html" class="bookmark-cta" data-transition aria-label="Iniciar orçamento">
+    <span class="bookmark-dot" aria-hidden="true"></span>
+    <span>Orçamento</span>
+  </a>
+
+  <button type="button" class="theme-fab" id="themeToggle" aria-label="Alternar tema claro e escuro">
+    <span class="theme-dot" aria-hidden="true"></span>
+    <span id="themeLabel">Escuro</span>
+  </button>
+
+  <main class="section page-main">
+    <div class="container">
+      <div class="page-top-actions">
+        <a href="inicio.html" class="btn btn-ghost btn-sm" data-transition>← Início</a>
+        <a href="pos-venda.html" class="btn btn-ghost btn-sm" data-transition>Pós-venda</a>
+      </div>
+
+      <div class="section-head reveal">
+        <span class="eyebrow mono">Portfólio // Array</span>
+        <h1>Projetos</h1>
+        <p>Seleção de projetos sem links externos por enquanto.</p>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="img/d-dark.png" alt="d." class="footer-mark brand-logo--for-light" />
+        <img src="img/d-light.png" alt="d." class="footer-mark brand-logo--for-dark" />
+        <span class="mono">diasz.studio // digital products</span>
+      </div>
+      <span>© <span id="year">2026</span> diasz.</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js?v=15"></script>
+</body>
+</html>

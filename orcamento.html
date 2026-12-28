@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orçamento — diasz.</title>
+  <meta name="description" content="Gire o cartão diasz. e inicie seu orçamento em 3 passos rápidos." />
+  <link rel="icon" type="image/png" href="img/d-light.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("diasz-theme");
+      const theme = saved === "dark" || saved === "light" ? saved : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=15" />
+</head>
+<body>
+  <div class="pcb-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="pcbBeam" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--pcb-beam)" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="var(--pcb-beam)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g class="pcb-traces">
+        <path d="M-40 160 H260 L340 240 H540" />
+        <path d="M-40 740 H210 L290 660" />
+        <path d="M1480 180 H1180 L1100 260 H900" />
+        <path d="M1480 760 H1220 L1140 680" />
+      </g>
+      <g class="pcb-nodes">
+        <circle cx="260" cy="160" r="4" />
+        <circle cx="1180" cy="180" r="4" />
+      </g>
+      <circle class="pcb-cursor-glow" cx="720" cy="450" r="240" fill="url(#pcbBeam)" />
+    </svg>
+  </div>
+
+  <div class="page-transition-sticky" id="pageTransition" aria-hidden="true">
+    <span>diasz<span class="accent-dot">.</span></span>
+  </div>
+
+  <a href="orcamento.html" class="bookmark-cta" aria-current="page">
+    <span class="bookmark-dot" aria-hidden="true"></span>
+    <span>Orçamento</span>
+  </a>
+
+  <button type="button" class="theme-fab" id="themeToggle" aria-label="Alternar tema claro e escuro">
+    <span class="theme-dot" aria-hidden="true"></span>
+    <span id="themeLabel">Escuro</span>
+  </button>
+
+  <main class="budget-page">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="container budget-center">
+      <div class="page-top-actions page-top-actions--center">
+        <a href="inicio.html" class="btn btn-ghost btn-sm" data-transition>← Início</a>
+        <a href="projetos.html" class="btn btn-ghost btn-sm" data-transition>Projetos</a>
+        <a href="pos-venda.html" class="btn btn-ghost btn-sm" data-transition>Pós-venda</a>
+      </div>
+
+      <div class="card-stage">
+        <div class="card-float">
+        <div class="card-tilt">
+        <div class="diasz-card" id="diaszCard">
+          <div class="card-edge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="card-face card-face--front" id="cardFront" role="button" tabindex="0" aria-label="Clique para girar o cartão e abrir a triagem">
+            <span class="card-sys mono">SYS // 01</span>
+            <img src="img/diasz-light.png" alt="diasz." class="card-logo" />
+            <span class="card-hint mono">clique no cartão para iniciar orçamento ↻</span>
+          </div>
+
+          <div class="card-face card-face--back">
+            <div class="card-back-header">
+              <div class="card-back-brand">
+                <img src="img/d-dark.png" alt="d." class="card-monogram" />
+                <span class="mono">diasz.studio // digital products</span>
+              </div>
+              <button type="button" class="card-flip-back mono" id="flipBackBtn">↺ frente</button>
+            </div>
+
+            <form id="budgetForm" class="triage-form">
+              <div class="field-group">
+                <span class="field-label mono">01 · Tipo de projeto</span>
+                <div class="chip-group" data-group="tipo">
+                  <button type="button" class="chip active" data-value="Landing Page">Landing Page</button>
+                  <button type="button" class="chip" data-value="Site / Vitrine">Site / Vitrine</button>
+                  <button type="button" class="chip" data-value="Cardápio Digital">Cardápio Digital</button>
+                  <button type="button" class="chip" data-value="Dashboard / UI">Dashboard / UI</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label mono">02 · Prazo ideal</span>
+                <div class="chip-group" data-group="prazo">
+                  <button type="button" class="chip active" data-value="Até 15 dias">Até 15 dias</button>
+                  <button type="button" class="chip" data-value="15 a 30 dias">15 a 30 dias</button>
+                  <button type="button" class="chip" data-value="Sem pressa">Sem pressa</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="clientName" class="field-label mono">03 · Seu nome / marca</label>
+                <input type="text" id="clientName" class="text-input" placeholder="Ex.: Minha Marca" required />
+              </div>
+
+              <div class="card-back-footer">
+                <span id="waPreviewText" class="wa-preview-inline"></span>
+                <button type="submit" class="btn btn-primary btn-sm">Enviar no WhatsApp →</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/script.js?v=15"></script>
+  <script src="js/card.js?v=15"></script>
+</body>
+</html>

@@ -20,18 +20,21 @@
   const accent = css.getPropertyValue("--accent").trim();
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  let start = null, raf = 0;
+  let elapsed = 0, last = null, raf = 0, done = false;
+  const root = document.documentElement;
+  root.classList.add("intro-on"); // pausa o fundo enquanto a abertura roda
 
-  const end = () => { cancelAnimationFrame(raf); el.remove(); removeEventListener("keydown", onKey); };
+  const end = () => { done = true; cancelAnimationFrame(raf); root.classList.remove("intro-on"); el.remove(); removeEventListener("keydown", onKey); };
   const onKey = (e) => { if (e.key === "Escape") end(); };
   addEventListener("keydown", onKey);
   el.addEventListener("click", end);
-  el.classList.add("is-running");
 
   const frame = (now) => {
-    if (start === null) start = now;
-    const t = now - start;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    // se um quadro demorar, a animação espera em vez de pular
+    elapsed += last === null ? 0 : Math.min(now - last, 34);
+    last = now;
+    const t = elapsed;
+    const dpr = Math.min(devicePixelRatio || 1, 1.25);
     const W = el.clientWidth, Vh = el.clientHeight;
     if (el.width !== Math.round(W * dpr) || el.height !== Math.round(Vh * dpr)) {
       el.width = Math.round(W * dpr); el.height = Math.round(Vh * dpr);
@@ -72,5 +75,15 @@
     el.style.opacity = 1 - clamp((t - 2300) / 300);
     if (t < LEN) raf = requestAnimationFrame(frame); else end();
   };
-  raf = requestAnimationFrame(frame);
+  // fundo pintado já; a animação começa quando a página terminou de carregar (ou após 700 ms)
+  let started = false;
+  const go = () => {
+    if (started || done) return;
+    started = true;
+    requestAnimationFrame(() => { raf = requestAnimationFrame(frame); });
+  };
+  el.style.background = bg;
+  el.classList.remove("is-running");
+  addEventListener("load", () => { el.classList.add("is-running"); el.style.background = ""; go(); }, { once: true });
+  setTimeout(() => { el.classList.add("is-running"); el.style.background = ""; go(); }, 700);
 })();

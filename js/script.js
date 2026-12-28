@@ -22,18 +22,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const themeToggle = document.getElementById("themeToggle");
   const themeLabel = document.getElementById("themeLabel");
-  const syncThemeLabel = (theme) => {
-    if (themeLabel) themeLabel.textContent = theme === "light" ? "Escuro" : "Claro";
+  const themeIcon = document.getElementById("themeIcon");
+  const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const SUN = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+  const MOON = svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
+  // o botão mostra o tema que você pode escolher
+  const syncThemeButton = (theme) => {
+    const toLight = theme === "dark";
+    if (themeLabel) themeLabel.textContent = toLight ? "Tema claro" : "Tema escuro";
+    if (themeIcon) themeIcon.innerHTML = toLight ? SUN : MOON;
+    themeToggle?.setAttribute("aria-label", toLight ? "Mudar para o tema claro" : "Mudar para o tema escuro");
   };
-  syncThemeLabel(root.getAttribute("data-theme") || "light");
+  syncThemeButton(root.getAttribute("data-theme") || "dark");
 
   themeToggle?.addEventListener("click", () => {
-    const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    const next = current === "light" ? "dark" : "light";
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    localStorage.setItem("diasz-theme", next);
-    syncThemeLabel(next);
+    try { localStorage.setItem("diasz-theme", next); } catch (e) {}
+    syncThemeButton(next);
   });
+
+  // parallax bem leve no fundo
+  const pcb = document.querySelector(".pcb-bg");
+  if (pcb && matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addEventListener("pointermove", (e) => {
+      pcb.style.setProperty("--px", ((0.5 - e.clientX / innerWidth) * 14).toFixed(1) + "px");
+      pcb.style.setProperty("--py", ((0.5 - e.clientY / innerHeight) * 10).toFixed(1) + "px");
+    }, { passive: true });
+  }
+
+  // marca no menu a seção que está na tela
+  const dockLinks = [...document.querySelectorAll('.glass-dock__item[href^="#"]')];
+  if (dockLinks.length) {
+    const mark = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let current = null;
+      dockLinks.forEach((link) => {
+        const section = document.querySelector(link.getAttribute("href"));
+        if (section && section.getBoundingClientRect().top <= innerHeight * 0.45) current = link;
+      });
+      if (atEnd) current = dockLinks[dockLinks.length - 1];
+      dockLinks.forEach((link) => {
+        link.classList.toggle("is-active", link === current);
+        if (link === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    addEventListener("scroll", mark, { passive: true });
+    addEventListener("resize", mark);
+    mark();
+  }
 
   const glow = document.querySelector(".pcb-cursor-glow");
   if (glow && window.matchMedia("(pointer: fine)").matches) {
@@ -71,20 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(resetOverlays, 1800);
       });
     });
-  }
-
-  const PROJETOS = [
-    { numero: "01", categoria: "Delivery", nome: "Morais e Massa", resumo: "Cardápio digital sem taxa por pedido com envio estruturado no WhatsApp." },
-    { numero: "02", categoria: "Vitrine", nome: "Lagunna Boutique", resumo: "Catálogo mobile com controle simples de peças e reserva direta." },
-    { numero: "03", categoria: "Institucional", nome: "Future Energy Plus", resumo: "Landing page comercial com simulador e orçamento direto." },
-    { numero: "04", categoria: "Engenharia", nome: "Soares Engenharia", resumo: "Portfólio técnico de projetos elétricos, subestações e energia solar." }
-  ];
-  const grid = document.getElementById("projectsGrid");
-  if (grid) {
-    grid.innerHTML = PROJETOS.map(
-      (p) =>
-        `<article class="project-card reveal"><div class="project-body"><div class="project-meta mono"><span>${p.numero}</span><span>${p.categoria}</span></div><h3>${p.nome}</h3><p>${p.resumo}</p></div></article>`
-    ).join("");
   }
 
   const card = document.getElementById("diaszCard");
@@ -134,7 +158,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && reveals.length > 0) {
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.target.classList.toggle("is-visible", entry.isIntersecting)),
+      (entries, obs) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target); // aparece uma vez e fica
+      }),
       { threshold: 0.12 }
     );
     reveals.forEach((el) => observer.observe(el));

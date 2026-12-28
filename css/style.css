@@ -77,7 +77,7 @@ body {
 
 /* PCB */
 .pcb-bg {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  position: fixed; inset: -16px; z-index: 0; pointer-events: none;
   transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
   transition: transform 0.25s ease-out;
   mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.32) 0%, #000 72%);
@@ -213,7 +213,14 @@ main, .footer { position: relative; z-index: 2; }
 .hero-enter--3 { animation-delay: 0.28s; }
 @keyframes heroIn { to { opacity: 1; transform: translateY(0); } }
 
-.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hero-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hero-link {
+  color: var(--muted); font-size: 0.86rem; font-weight: 500; padding: 10px 14px; border-radius: 999px;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--border-strong);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.hero-link:hover { color: var(--text); text-decoration-color: currentColor; }
+.hero-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Seções & Projetos */
 .section { padding: clamp(64px, 8vw, 104px) 0; border-bottom: 1px solid var(--border); }
@@ -382,7 +389,7 @@ main, .footer { position: relative; z-index: 2; }
 }
 .glass-dock__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .glass-dock__item.is-active,
-.glass-dock__item[aria-current="page"] {
+.glass-dock__item[aria-current] {
   background: var(--accent-soft);
   color: var(--text);
   box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.42), 0 0 16px rgba(109, 40, 217, 0.24);
@@ -417,3 +424,46 @@ dialog p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
   }
   .hero-enter { opacity: 1; transform: none; }
 }
+/* Desempenho: nada se mexe por trás da abertura */
+.intro-on *:not(.intro) { animation-play-state: paused !important; }
+.intro-on .glass-dock, .intro-on .theme-fab { backdrop-filter: none; -webkit-backdrop-filter: none; }
+@media (max-width: 720px), (pointer: coarse) { .pcb-traces path { animation: none; } }
+
+/* Projetos */
+@media (min-width: 960px) { .projects-grid--three { grid-template-columns: repeat(3, 1fr); } }
+.projects-grid > article { display: grid; min-width: 0; }
+a.project-card {
+  display: flex; flex-direction: column; padding: 0; overflow: hidden; color: inherit; text-decoration: none;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.18s ease-out, border-color 0.22s ease;
+}
+a.project-card:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
+a.project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.project-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+.project-card .project-body { display: flex; flex-direction: column; gap: 8px; padding: 20px; flex: 1; }
+.project-card .project-body h3 { margin: 0; }
+.project-card .project-meta { margin: 0; }
+.project-card strong { color: var(--text); font-weight: 600; }
+.project-open { margin-top: auto; padding-top: 6px; font-size: 0.86rem; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.section-more { margin-top: 28px; text-align: center; }
+
+/* Como funciona */
+.steps { list-style: none; display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.steps li { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+.steps li > span { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; margin-bottom: 14px; }
+.steps h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.steps p { color: var(--muted); font-size: 0.92rem; }
+
+/* Foto */
+.about-photo { width: 100%; max-width: 280px; height: auto; border-radius: 18px; border: 1px solid var(--border-strong); justify-self: center; }
+@media (min-width: 820px) { .about-grid { grid-template-columns: 260px 1.2fr 0.8fr; gap: 36px; align-items: center; } }
+
+/* botão de tema compacto no celular, para não cobrir o conteúdo */
+@media (max-width: 720px) {
+  .theme-fab { padding: 12px; gap: 0; }
+  .theme-fab #themeLabel { display: none; }
+}
+/* roxo mais claro nos rótulos pequenos do tema escuro */
+[data-theme="dark"] .eyebrow, [data-theme="dark"] .project-meta { color: #A78BFA; }

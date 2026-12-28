@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,11 +12,11 @@
   <script>
     (function () {
       const saved = localStorage.getItem("diasz-theme");
-      const theme = saved === "dark" || saved === "light" ? saved : "light";
+      const theme = saved === "dark" || saved === "light" ? saved : "dark";
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=15" />
+  <link rel="stylesheet" href="css/style.css?v=17" />
 </head>
 <body>
   <div class="pcb-bg" aria-hidden="true">
@@ -55,21 +55,21 @@
   </a>
 
   <button type="button" class="theme-fab" id="themeToggle" aria-label="Alternar tema claro e escuro">
-    <span class="theme-dot" aria-hidden="true"></span>
-    <span id="themeLabel">Escuro</span>
+    <span class="theme-fab__icon" id="themeIcon" aria-hidden="true"></span>
+    <span id="themeLabel">Tema claro</span>
   </button>
 
   <main class="section page-main">
     <div class="container">
       <div class="page-top-actions">
-        <a href="inicio.html" class="btn btn-ghost btn-sm" data-transition>← Início</a>
+        <a href="index.html" class="btn btn-ghost btn-sm" data-transition>← Início</a>
         <a href="pos-venda.html" class="btn btn-ghost btn-sm" data-transition>Pós-venda</a>
       </div>
 
       <div class="section-head reveal">
         <span class="eyebrow mono">Portfólio // Array</span>
         <h1>Projetos</h1>
-        <p>Seleção de projetos sem links externos por enquanto.</p>
+        <p>Sites no ar para negócios reais. Abra e teste cada um.</p>
       </div>
 
       <div class="projects-grid" id="projectsGrid"></div>
@@ -87,6 +87,7 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=15"></script>
+  <script src="js/projects.js?v=17"></script>
+  <script src="js/script.js?v=17"></script>
 </body>
 </html>

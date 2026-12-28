@@ -18,12 +18,14 @@
   --card-front-bg: linear-gradient(145deg, #171513 0%, #0C0B0A 100%);
   --card-back-bg: #FAF8F4;
   --shadow: 0 24px 60px rgba(24, 21, 18, 0.16);
-  --hero-logo-mask: url("../img/diasz-dark.png");
+  --hero-logo-mask: url("../img/diasz-dark.png?v=19");
   --grad-a: #181512;
   --grad-b: #FF4B00;
   --pcb-stroke: rgba(255, 75, 0, 0.16);
   --pcb-node: rgba(255, 75, 0, 0.38);
   --pcb-beam: rgba(255, 75, 0, 0.22);
+  --glow: rgba(255, 75, 0, 0.18);
+  --btn-shadow: rgba(255, 75, 0, 0.30);
 }
 
 [data-theme="dark"] {
@@ -45,12 +47,14 @@
   --card-front-bg: linear-gradient(145deg, #141923 0%, #090C10 100%);
   --card-back-bg: #FAF8F4;
   --shadow: 0 24px 64px rgba(0, 0, 0, 0.56);
-  --hero-logo-mask: url("../img/diasz-light.png");
+  --hero-logo-mask: url("../img/diasz-light.png?v=19");
   --grad-a: #F4F5F7;
   --grad-b: #8B5CF6;
   --pcb-stroke: rgba(109, 40, 217, 0.26);
   --pcb-node: rgba(167, 139, 250, 0.55);
   --pcb-beam: rgba(109, 40, 217, 0.34);
+  --glow: rgba(139, 92, 246, 0.22);
+  --btn-shadow: rgba(109, 40, 217, 0.30);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -154,7 +158,7 @@ main, .footer { position: relative; z-index: 2; }
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(109, 40, 217, 0.30);
+  box-shadow: 0 12px 28px var(--btn-shadow);
 }
 .btn-primary:active { transform: translateY(0) scale(0.98); }
 .btn-ghost { background: var(--glass-bg); color: var(--text); border-color: var(--border-strong); backdrop-filter: blur(12px); }
@@ -172,7 +176,7 @@ main, .footer { position: relative; z-index: 2; }
   --my: 44%;
   position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(circle at var(--mx) var(--my), rgba(139, 92, 246, 0.20) 0%, transparent 46%),
+    radial-gradient(circle at var(--mx) var(--my), var(--glow) 0%, transparent 46%),
     radial-gradient(circle at 22% 28%, var(--mesh-a) 0%, transparent 48%),
     radial-gradient(circle at 80% 72%, var(--mesh-b) 0%, transparent 52%);
   transition: background 0.25s ease-out;
@@ -192,7 +196,7 @@ main, .footer { position: relative; z-index: 2; }
   inset: -28px -52px;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, transparent 72%);
+  background: radial-gradient(circle, var(--glow) 0%, transparent 72%);
   filter: blur(18px);
 }
 @keyframes flowingGradient { 0% { background-position: 0% 50%; } 100% { background-position: 220% 50%; } }
@@ -392,7 +396,7 @@ main, .footer { position: relative; z-index: 2; }
 .glass-dock__item[aria-current] {
   background: var(--accent-soft);
   color: var(--text);
-  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.42), 0 0 16px rgba(109, 40, 217, 0.24);
+  box-shadow: inset 0 0 0 1px var(--pcb-node), 0 0 16px var(--accent-soft);
 }
 
 @media (max-width: 720px) {
@@ -475,3 +479,6 @@ a.project-card:focus-visible { outline: 2px solid var(--accent); outline-offset:
 }
 /* roxo mais claro nos rótulos pequenos do tema escuro */
 [data-theme="dark"] .eyebrow, [data-theme="dark"] .project-meta { color: #A78BFA; }
+
+/* cartão: ponto laranja no tema claro, roxo no escuro */
+[data-theme="light"] .card-logo--dark, [data-theme="dark"] .card-logo--light { display: none; }

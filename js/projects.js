@@ -14,6 +14,9 @@
     { nome: "Soares Engenharia", categoria: "Engenharia", img: "soares.jpg", url: "https://diaszjohn.github.io/Soares-Engenharia/",
       desafio: "Apresentar serviços e obras de engenharia elétrica com credibilidade.",
       solucao: "Portfólio técnico com áreas de atuação, obras executadas e contato direto." },
+      { nome: "Kanban Cyboard", categoria: "Kanban", img: "kanban.jpg", url: "https://notas-kanban-aula.web.app//",
+      desafio: "Organizar tarefas, prazos e prioridades em um só lugar sem depender de planilhas ou anotações soltas.",
+      solucao: "Aplicação web estilo Kanban com calendário, níveis de prioridade e salvamento em tempo real via Firebase." },
   ];
   const card = (p) => `
     <article class="reveal">

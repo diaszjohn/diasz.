@@ -16,7 +16,8 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=19" />
+  <link rel="stylesheet" href="css/style.css?v=22" />
+  <link rel="stylesheet" href="css/orcamento.css?v=20" />
 </head>
 <body>
   <div class="pcb-bg" aria-hidden="true">
@@ -55,75 +56,67 @@
     <span id="themeLabel">Tema claro</span>
   </button>
 
+  <button type="button" class="som-btn" id="somBtn" aria-label="Ligar som" aria-pressed="false"></button>
+
   <main class="budget-page">
     <div class="hero-mesh" aria-hidden="true"></div>
-    <div class="container budget-center">
+    <div class="container orc">
       <div class="page-top-actions page-top-actions--center">
         <a href="index.html" class="btn btn-ghost btn-sm" data-transition>← Início</a>
         <a href="projetos.html" class="btn btn-ghost btn-sm" data-transition>Projetos</a>
         <a href="pos-venda.html" class="btn btn-ghost btn-sm" data-transition>Pós-venda</a>
       </div>
 
-      <div class="card-stage">
+      <div class="orc-topo">
+        <div>
+          <h1>Peça seu orçamento</h1>
+          <p>Escolha as opções e a mensagem fica pronta para enviar no WhatsApp.</p>
+        </div>
+        <div class="card-stage">
         <div class="card-float">
         <div class="card-tilt">
         <div class="diasz-card" id="diaszCard">
           <div class="card-edge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="card-face card-face--front" id="cardFront" role="button" tabindex="0" aria-label="Clique para girar o cartão e abrir a triagem">
+          <div class="card-face card-face--front" id="cardFront" role="button" tabindex="0" aria-label="Girar o cartão">
             <span class="card-sys mono">SYS // 01</span>
             <img src="img/diasz-light.png?v=19" alt="diasz." class="card-logo card-logo--dark" />
             <img src="img/diasz-light-laranja.png?v=19" alt="diasz." class="card-logo card-logo--light" />
-            <span class="card-hint mono">clique no cartão para iniciar orçamento ↻</span>
+            <span class="card-hint mono">clique para girar ↻</span>
           </div>
 
-          <div class="card-face card-face--back">
-            <div class="card-back-header">
-              <div class="card-back-brand">
-                <img src="img/d-dark.png?v=19" alt="d." class="card-monogram" />
-                <span class="mono">diasz.studio // digital products</span>
-              </div>
-              <button type="button" class="card-flip-back mono" id="flipBackBtn">↺ frente</button>
-            </div>
-
-            <form id="budgetForm" class="triage-form">
-              <div class="field-group">
-                <span class="field-label mono">01 · Tipo de projeto</span>
-                <div class="chip-group" data-group="tipo">
-                  <button type="button" class="chip active" data-value="Landing Page">Landing Page</button>
-                  <button type="button" class="chip" data-value="Site / Vitrine">Site / Vitrine</button>
-                  <button type="button" class="chip" data-value="Cardápio Digital">Cardápio Digital</button>
-                  <button type="button" class="chip" data-value="Dashboard / UI">Dashboard / UI</button>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <span class="field-label mono">02 · Prazo ideal</span>
-                <div class="chip-group" data-group="prazo">
-                  <button type="button" class="chip active" data-value="Até 15 dias">Até 15 dias</button>
-                  <button type="button" class="chip" data-value="15 a 30 dias">15 a 30 dias</button>
-                  <button type="button" class="chip" data-value="Sem pressa">Sem pressa</button>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label for="clientName" class="field-label mono">03 · Seu nome / marca</label>
-                <input type="text" id="clientName" class="text-input" placeholder="Ex.: Minha Marca" required />
-              </div>
-
-              <div class="card-back-footer">
-                <span id="waPreviewText" class="wa-preview-inline"></span>
-                <button type="submit" class="btn btn-primary btn-sm">Enviar no WhatsApp →</button>
-              </div>
-            </form>
+          <div class="card-face card-face--back card-face--deco">
+            <img src="img/d-dark.png?v=19" alt="d." class="card-monogram" />
+            <span class="mono">diasz.studio // digital products</span>
+            <button type="button" class="card-flip-back mono" id="flipBackBtn">↺ frente</button>
           </div>
         </div>
         </div>
         </div>
       </div>
+      </div>
+
+      <form id="budgetForm" class="orc-grade">
+        <div class="orc-painel">
+          <div><span class="orc-t">1. O que você precisa?</span><div class="chip-group" data-group="tipo">
+            <button type="button" class="chip" data-value="Cardápio Digital">Cardápio Digital<small>Pedidos pelo WhatsApp</small></button><button type="button" class="chip" data-value="Site / Vitrine">Site / Vitrine<small>Mostrar produtos ou serviços</small></button><button type="button" class="chip active" data-value="Landing Page">Landing Page<small>Uma página para divulgar</small></button><button type="button" class="chip" data-value="Dashboard / UI">Dashboard / UI<small>Painel ou sistema</small></button>
+          </div></div>
+          <div><span class="orc-t">2. Para quando?</span><div class="chip-group tres" data-group="prazo">
+            <button type="button" class="chip active" data-value="Até 15 dias">Até 15 dias</button><button type="button" class="chip" data-value="15 a 30 dias">15 a 30 dias</button><button type="button" class="chip" data-value="Sem pressa">Sem pressa</button>
+          </div></div>
+          <div><label class="orc-t" for="clientName">3. Seu nome ou marca</label><input type="text" id="clientName" class="text-input" placeholder="Ex.: Minha Marca" autocomplete="organization" required /></div>
+        </div>
+        <div class="orc-lado">
+          <div class="zap"><p class="zap-t">diasz.<small>Sua mensagem vai assim</small></p><div class="zap-chat"><p class="zap-balao" id="waPreviewText" aria-live="polite"></p></div></div>
+          <button type="submit" class="btn btn-primary">Enviar no WhatsApp →</button>
+          <p class="orc-nota">Você ainda revisa antes de enviar.</p>
+        </div>
+      </form>
     </div>
   </main>
 
-  <script src="js/script.js?v=19"></script>
+  <script src="js/nav.js?v=25"></script>
+  <script src="js/script.js?v=23"></script>
   <script src="js/card.js?v=19"></script>
+  <script src="js/som.js?v=23"></script>
 </body>
 </html>

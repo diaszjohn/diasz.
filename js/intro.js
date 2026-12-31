@@ -24,7 +24,7 @@
   const root = document.documentElement;
   root.classList.add("intro-on"); // pausa o fundo enquanto a abertura roda
 
-  const end = () => { done = true; cancelAnimationFrame(raf); root.classList.remove("intro-on"); el.remove(); removeEventListener("keydown", onKey); };
+  const end = () => { done = true; cancelAnimationFrame(raf); root.classList.remove("intro-on"); el.remove(); removeEventListener("keydown", onKey); dispatchEvent(new Event("diasz:intro-fim")); };
   const onKey = (e) => { if (e.key === "Escape") end(); };
   addEventListener("keydown", onKey);
   el.addEventListener("click", end);

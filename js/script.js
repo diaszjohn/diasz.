@@ -11,7 +11,8 @@ const resetOverlays = () => {
 window.addEventListener("pageshow", resetOverlays);
 window.addEventListener("popstate", resetOverlays);
 
-document.addEventListener("DOMContentLoaded", () => {
+function diaszPagina() {
+  const sinal = window.diaszSinal; // solta os eventos globais ao trocar de página
   const WHATSAPP_NUMBER = "5586995884824";
   const root = document.documentElement;
 
@@ -48,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     addEventListener("pointermove", (e) => {
       pcb.style.setProperty("--px", ((0.5 - e.clientX / innerWidth) * 14).toFixed(1) + "px");
       pcb.style.setProperty("--py", ((0.5 - e.clientY / innerHeight) * 10).toFixed(1) + "px");
-    }, { passive: true });
+    }, { passive: true, signal: sinal });
   }
 
   // marca no menu a seção que está na tela
@@ -68,8 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
         else link.removeAttribute("aria-current");
       });
     };
-    addEventListener("scroll", mark, { passive: true });
-    addEventListener("resize", mark);
+    addEventListener("scroll", mark, { passive: true, signal: sinal });
+    addEventListener("resize", mark, { signal: sinal });
     mark();
   }
 
@@ -83,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
         glow.setAttribute("cx", x.toFixed(1));
         glow.setAttribute("cy", y.toFixed(1));
       },
-      { passive: true }
+      { passive: true, signal: sinal }
     );
   }
 
@@ -105,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!href || href.startsWith("#") || link.target === "_blank") return;
         e.preventDefault();
         transition.classList.add("is-entering");
-        setTimeout(() => { window.location.href = href; }, 240);
+        setTimeout(() => { window.diaszIr ? window.diaszIr(href) : (window.location.href = href); }, 240);
         setTimeout(resetOverlays, 1800);
       });
     });
@@ -173,4 +174,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("openPrivacy")?.addEventListener("click", () => document.getElementById("privacyModal")?.showModal());
   document.getElementById("openTerms")?.addEventListener("click", () => document.getElementById("termsModal")?.showModal());
   document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", () => btn.closest("dialog")?.close()));
-});
+}
+
+document.addEventListener("DOMContentLoaded", diaszPagina);

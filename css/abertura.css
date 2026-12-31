@@ -1,0 +1,70 @@
+/* Abertura: mesa em camadas (index.html) */
+.hero--mesa{--accent2:var(--grad-b);--lamp:#c4b5fd;--top1:#4a3470;--top2:#2a1d3f;--top3:#1a1229;--front1:#5d4288;--front2:#160f24;--soft:var(--accent-soft);height:100svh;min-height:640px;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:clamp(14px,3vh,36px) 16px 0}
+[data-theme="light"] .hero--mesa{--lamp:#ffb347;--top1:#e2b98c;--top2:#c99a6b;--top3:#a87a4f;--front1:#b98658;--front2:#80582f}
+.hero--mesa .hero-inner{gap:10px;flex:none}
+.hero--mesa .hero-logo-mask{height:clamp(56px,9vh,90px);margin:0}
+.hero--mesa .area{z-index:1}
+.hero--mesa .area{position:relative;flex:1;min-height:0;container-type:size;margin-bottom:92px}
+.hero--mesa .mesa{position:absolute;left:50%;bottom:0;translate:-50% 0;width:min(100cqw,170cqh,1100px);aspect-ratio:1000/560;container-type:inline-size}
+.hero--mesa .c{position:absolute;translate:calc(var(--x,0)*var(--d,0)*1px) calc(var(--y,0)*var(--d,0)*.5px);transition:translate .25s ease-out}
+.hero--mesa .tampo{left:-30%;width:160%;bottom:4%;height:24%;--d:4;background:linear-gradient(#3b2a58,var(--wood) 30%,#211732);clip-path:polygon(17% 0,83% 0,90% 100%,10% 100%)}
+.hero--mesa .borda{left:-14%;width:128%;bottom:0;height:4.2%;--d:4;background:linear-gradient(#4c3670,var(--wood2) 35%);border-radius:0 0 6px 6px}
+.hero--mesa .monitor{left:19%;width:62%;bottom:25%;aspect-ratio:16/10.4;--d:9;background:linear-gradient(150deg,#353a4f,#12141d 30%);border-radius:1.6cqw;padding:1.1cqw 1.1cqw 3cqw;box-shadow:0 0 0 1px var(--edge),0 3cqw 6cqw #000a,0 0 9cqw #7c3aed55}
+.hero--mesa .monitor::after{content:"";position:absolute;left:50%;bottom:1.1cqw;width:.7cqw;height:.7cqw;border-radius:50%;background:var(--accent2);box-shadow:0 0 1cqw var(--accent2)}
+.hero--mesa .haste{left:46%;width:8%;bottom:17%;height:10%;--d:8;background:linear-gradient(90deg,#161822,#3a3f55,#161822)}
+.hero--mesa .base{left:39%;width:22%;bottom:14.5%;height:3.4%;--d:8;background:linear-gradient(#4a5069,#171924);border-radius:50%/60% 60% 40% 40%;box-shadow:0 1cqw 2cqw #000a}
+.hero--mesa .tela{display:block;position:relative;width:100%;height:100%;overflow:hidden;background:#05060a;border-radius:.6cqw}
+.hero--mesa .tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity 0s .8s}
+.hero--mesa .tela img.on{opacity:1;z-index:1;transition:opacity .7s}
+.hero--mesa .nome{color:#fff;position:absolute;left:1cqw;bottom:1cqw;z-index:2;background:#0a0d12e6;border:1px solid var(--edge);border-radius:99px;padding:.5cqw 1.4cqw;font-size:max(10px,1.3cqw);font-weight:600}
+.hero--mesa .celular{right:6%;width:15.5%;bottom:5%;aspect-ratio:9/18.5;--d:18;background:linear-gradient(140deg,#4a5069,#10121a 25%);border-radius:2.6cqw;padding:.7cqw;box-shadow:0 0 0 1px var(--edge),-1.5cqw 2cqw 3cqw #000b,0 0 5cqw #7c3aed44}
+.hero--mesa .celular .tela{border-radius:2cqw}
+.hero--mesa .celular .rola{position:absolute;left:0;top:0;width:100%;animation:rola 16s 2.4s ease-in-out infinite alternate}
+.hero--mesa .celular .rola img{position:static;height:auto;opacity:1;transform:none;display:block}
+.hero--mesa .teclado{left:29%;width:36%;bottom:6%;height:6.5%;--d:14;background:repeating-linear-gradient(90deg,transparent 0 5.6%,#0c0e15 5.6% 6.6%),repeating-linear-gradient(#383d54 0 28%,#0c0e15 28% 34%);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);border-bottom:.5cqw solid #07080d}
+.hero--mesa .mouse{left:68%;width:4.4%;bottom:6.5%;height:6%;--d:15;background:radial-gradient(circle at 35% 25%,#565d79,#171924 70%);border-radius:50% 50% 46% 46%;box-shadow:0 1cqw 1.4cqw #000a}
+.hero--mesa .caneca{left:10%;width:6.4%;bottom:10%;height:12%;--d:16;background:linear-gradient(90deg,var(--accent),var(--accent2) 30%,#fff9 36%,var(--accent2) 44%,var(--accent));border-radius:.3cqw .3cqw 1.6cqw 1.6cqw}
+.hero--mesa .caneca::before{content:"";position:absolute;left:0;right:0;top:-.8cqw;height:1.6cqw;border-radius:50%;background:radial-gradient(#1c0d0a 55%,var(--accent2) 62%)}
+.hero--mesa .caneca::after{content:"";position:absolute;right:-2.2cqw;top:22%;width:2.6cqw;height:46%;border:.7cqw solid var(--accent);border-left:0;border-radius:0 2cqw 2cqw 0}
+.hero--mesa .luminaria{left:1%;width:16%;bottom:17%;height:62%;--d:11}
+.hero--mesa .luminaria svg{width:100%;height:100%;overflow:visible}
+.hero--mesa .sombra{left:12%;width:76%;bottom:10%;height:8%;--d:4;background:radial-gradient(#000a,transparent 70%)}
+@keyframes rola{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(var(--fim,-40%))}}
+.hero--mesa .tampo{background:radial-gradient(50% 75% at 50% 25%,color-mix(in srgb,var(--accent2) 45%,transparent),transparent),radial-gradient(22% 60% at 27% 55%,color-mix(in srgb,var(--lamp) 55%,transparent),transparent),linear-gradient(var(--top3),var(--top2) 40%,var(--top1))}
+.hero--mesa .borda{background:linear-gradient(var(--lamp) 0 3%,var(--front1) 8%,var(--front2));box-shadow:0 2cqw 3cqw #0006}
+.hero--mesa .monitor{box-shadow:0 0 0 1px #3a3f55,.35cqw .35cqw 0 #222637,.7cqw .7cqw 0 #161925,1cqw 1cqw 0 #0d0f17,0 4cqw 6cqw #0009,0 0 8cqw color-mix(in srgb,var(--accent2) 60%,transparent),0 0 20cqw var(--soft),inset 0 1px 0 #ffffff55}
+.hero--mesa .monitor::before,.hero--mesa .celular::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff26,#ffffff0a 26%,transparent 27%)}
+.hero--mesa .celular{box-shadow:0 0 0 1px #3a3f55,.3cqw .3cqw 0 #232738,.6cqw .6cqw 0 #12141d,-2cqw 2.5cqw 3.5cqw #000a,0 0 7cqw color-mix(in srgb,var(--accent2) 55%,transparent),inset 0 1px 0 #ffffff66}
+.hero--mesa .base,.hero--mesa .mouse,.hero--mesa .caneca{box-shadow:0 .5cqw 0 #0a0b12,.8cqw 1.5cqw 1.8cqw #0008,inset 0 .2cqw .2cqw #ffffff55}
+.hero--mesa .teclado{filter:drop-shadow(0 .8cqw .6cqw #0009);background:repeating-linear-gradient(90deg,transparent 0 5.6%,#0c0e15 5.6% 6.6%),repeating-linear-gradient(#6a7092 0 4%,#3f455e 4% 24%,#1b1e2b 24% 28%,#0c0e15 28% 34%)}
+.hero--mesa .luzTela{left:22%;width:56%;bottom:4%;height:19%;--d:4;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent2) 55%,transparent),transparent)}
+@media(max-width:700px){
+.hero--mesa .area{margin-bottom:84px}
+.hero--mesa .mesa{width:min(calc(100cqw + 32px),112cqh);aspect-ratio:1/1.08}
+.hero--mesa .monitor{left:3%;width:88%;bottom:50%;border-radius:2.4cqw;padding:1.8cqw 1.8cqw 4.6cqw}
+.hero--mesa .haste{left:43%;bottom:40%;height:12%}
+.hero--mesa .base{left:31%;width:32%;bottom:38%}
+.hero--mesa .tampo{bottom:5%;height:43%}
+.hero--mesa .borda{bottom:2%}
+.hero--mesa .celular{right:8%;width:30%;bottom:7%;border-radius:5cqw;padding:1.2cqw}
+.hero--mesa .celular .tela{border-radius:4cqw}
+.hero--mesa .teclado{left:5%;width:52%;bottom:13%;height:6%}
+.hero--mesa .mouse{left:28%;width:8%;bottom:6%;height:5%}
+.hero--mesa .caneca{left:9%;width:11%;bottom:25%;height:11%}
+.hero--mesa .caneca::before{top:-1.4cqw;height:2.8cqw}
+.hero--mesa .caneca::after{right:-4cqw;width:4.6cqw;border-width:1.2cqw}
+.hero--mesa .luminaria,.hero--mesa .sombra{display:none}
+.hero--mesa .nome{font-size:11px;padding:3px 9px}
+
+}
+@media(prefers-reduced-motion:reduce){.hero--mesa .desk *,.hero--mesa .desk *::after{animation:none!important;transition:none!important}.hero--mesa .c{translate:none!important}}
+/* celular: a mesa cabe na altura que sobra e o botão de tema sai de cima dela */
+@media(max-width:700px){
+.hero--mesa .mesa{width:min(calc(100cqw + 32px),90cqh)}
+.hero--mesa .hero-actions{gap:6px}
+.theme-fab:has(~ main .hero--mesa){position:absolute;left:auto;right:14px;top:14px;bottom:auto}
+}
+/* o conteúdo já está pronto por trás da animação da logo */
+.hero--mesa .hero-enter{opacity:1;transform:none;animation:none}
+/* mesma máscara nos dois temas (só a cor muda), para a logo não piscar enquanto outra imagem baixa */
+.hero--mesa .hero-logo-mask{-webkit-mask-image:url("../img/diasz-dark.png?v=19");mask-image:url("../img/diasz-dark.png?v=19")}

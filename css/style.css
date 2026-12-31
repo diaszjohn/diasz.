@@ -482,3 +482,8 @@ a.project-card:focus-visible { outline: 2px solid var(--accent); outline-offset:
 
 /* cartão: ponto laranja no tema claro, roxo no escuro */
 [data-theme="light"] .card-logo--dark, [data-theme="dark"] .card-logo--light { display: none; }
+
+/* Botão de som (js/som.js) */
+.som-btn{position:fixed;right:28px;bottom:28px;z-index:80;width:42px;height:42px;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.som-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.som-btn{position:absolute;right:auto;left:14px;top:14px;bottom:auto}}
